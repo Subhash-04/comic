@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frame It - The Ultimate Comic Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="game-container">
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <div class="comic-panel-container">
+                <div class="comic-panel main-panel">
+                    <div class="comic-header">
+                        <h1 class="game-title comic-text">FRAME IT</h1>
+                        <p class="subtitle comic-text-small">The Ultimate Comic Adventure</p>
+                    </div>
+                    <div class="menu-buttons">
+                        <button class="comic-btn start-btn" onclick="startGame()">START GAME</button>
+                    </div>
+                </div>
+                <div class="comic-panel side-panel">
+                    <div class="comic-decoration">
+                        <div class="comic-bubble thought-bubble">
+                            <div class="bubble-content">Ready for an epic adventure?</div>
+                            <div class="bubble-tail thought-tail"></div>
+                        </div>
+                        <div class="comic-bubble speech-bubble-main">
+                            <div class="bubble-content">Let's create some amazing comic frames!</div>
+                            <div class="bubble-tail speech-tail"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div id="instructions" class="screen">
+            <div class="comic-panel">
+                <h2>HOW TO PLAY</h2>
+                <div class="instruction-list">
+                    <div class="level-info">
+                        <h3>LEVEL 1: Situation Detective</h3>
+                        <p>Look at the icons and identify what's happening in the comic!</p>
+                    </div>
+                    <div class="level-info">
+                        <h3>LEVEL 2: Hero Hunter</h3>
+                        <p>Guess who the hero character is!</p>
+                    </div>
+                    <div class="level-info">
+                        <h3>LEVEL 3: Word Search</h3>
+                        <p>Find hidden words in the 4x4 grid!</p>
+                    </div>
+                    <div class="level-info">
+                        <h3>LEVEL 4: Comic Creator</h3>
+                        <p>Draw your own comic page!</p>
+                    </div>
+                </div>
+                <button class="comic-btn" onclick="backToMenu()">BACK TO MENU</button>
+            </div>
+        </div>
+
+        <!-- Level 1: Situation Detective -->
+        <div id="level1" class="screen">
+            <!-- Level Header Slide -->
+            <div class="slide-container">
+                <div class="slide level-intro-slide active">
+                    <div class="comic-panel-container">
+                        <div class="comic-panel level-panel">
+                            <div class="level-header">
+                                <h2 class="comic-text-light">LEVEL 1: SITUATION DETECTIVE</h2>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 25%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="level-controls">
+                        <button class="comic-btn" onclick="backToMenu()">BACK</button>
+                        <button class="comic-btn next-btn" onclick="showSlide('level1-1')">START LEVEL</button>
+                    </div>
+                </div>
+
+                <!-- Sub-level 1-1 Slide -->
+                <div id="level1-1" class="slide sub-level-slide">
+                    <div class="comic-panel-container">
+                        <div class="comic-panel content-panel">
+                            <div class="sub-level-header">
+                                <h3 class="comic-text-medium-light">Part 1 of 3</h3>
+                            </div>
+                            <div class="comic-page-display">
+                                <img src="fi.jpg" alt="Fight Scene" class="comic-image">
+                            </div>
+                            <div class="comic-bubble action-bubble">
+                                <div class="bubble-content comic-text-small">ANALYZE THE ACTION!</div>
+                                <div class="bubble-tail action-tail"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="level-controls">
+                        <button class="comic-btn" onclick="showSlide('level-intro-slide')">BACK</button>
+                        <button class="comic-btn next-btn" onclick="showSlide('level1-2')">NEXT</button>
+                    </div>
+                </div>
+
+                <!-- Sub-level 1-2 Slide -->
+                <div id="level1-2" class="slide sub-level-slide">
+                    <div class="comic-panel-container">
+                        <div class="comic-panel content-panel">
+                            <div class="sub-level-header">
+                                <h3 class="comic-text-medium-light">Part 2 of 3</h3>
+                            </div>
+                            <div class="comic-page-display">
+                                <img src="comic.jpg" alt="Comic Cover" class="comic-image">
+                            </div>
+                            <div class="comic-bubble action-bubble">
+                                <div class="bubble-content comic-text-small">DISCOVER THE STORY!</div>
+                                <div class="bubble-tail action-tail"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="level-controls">
+                        <button class="comic-btn" onclick="showSlide('level1-1')">BACK</button>
+                        <button class="comic-btn next-btn" onclick="showSlide('level1-3')">NEXT</button>
+                    </div>
+                </div>
+
+                <!-- Sub-level 1-3 Slide -->
+                <div id="level1-3" class="slide sub-level-slide">
+                    <div class="comic-panel-container">
+                        <div class="comic-panel content-panel">
+                            <div class="sub-level-header">
+                                <h3 class="comic-text-medium-light">Part 3 of 3</h3>
+                            </div>
+                            <div class="comic-page-display">
+                                <img src="cs.jpg" alt="Character Scene" class="comic-image">
+                            </div>
+                            <div class="comic-bubble action-bubble">
+                                <div class="bubble-content comic-text-small">EPIC CONCLUSION!</div>
+                                <div class="bubble-tail action-tail"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="level-controls">
+                        <button class="comic-btn" onclick="showSlide('level1-2')">BACK</button>
+                        <button class="comic-btn next-btn" onclick="nextLevel(2)">NEXT LEVEL</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 2: Hero Identification -->
+        <div id="level2" class="screen">
+            <div class="slide-container">
+                <!-- Level Header Slide -->
+                <div class="slide level-intro-slide active">
+                    <div class="comic-panel-container">
+                        <div class="comic-panel level-panel">
+                            <div class="level-header">
+                                <h2 class="comic-text-light">LEVEL 2: HERO HUNTER</h2>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 50%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="level-controls">
+                        <button class="comic-btn" onclick="previousLevel(1)">BACK</button>
+                        <button class="comic-btn next-btn" onclick="showSlide('hero-mystery-slide')">START
+                            LEVEL</button>
+                    </div>
+                </div>
+
+                <!-- Hero Mystery Slide -->
+                <div id="hero-mystery-slide" class="slide hero-slide">
+                    <div class="hero-mystery-section">
+                        <div class="mystery-heroes">
+                            <div class="mystery-card">
+                                <div class="question-mark">?</div>
+                                <p>HERO 1</p>
+                            </div>
+                            <div class="mystery-card">
+                                <div class="question-mark">?</div>
+                                <p>HERO 2</p>
+                            </div>
+                        </div>
+                        <h3 class="comic-text-light">WHO ARE THE HEROES?</h3>
+                        <div class="comic-bubble mystery-bubble">
+                            <div class="bubble-content comic-text-small">Click next to discover the heroes!</div>
+                            <div class="bubble-tail mystery-tail"></div>
+                        </div>
+                    </div>
+                    <div class="level-controls">
+                        <button class="comic-btn" onclick="showSlide('level-intro-slide')">BACK</button>
+                        <button class="comic-btn next-btn" onclick="showSlide('hero-reveal-slide')">NEXT</button>
+                    </div>
+                </div>
+
+                <!-- Hero 1 Reveal Slide -->
+                <div id="hero-reveal-slide" class="slide hero-slide">
+                    <div class="hero-reveal-section">
+                        <h3 class="comic-text-light">HERO 1</h3>
+                        <div class="single-hero-container">
+                            <div class="hero-card-single">
+                                <img src="wol.jpg" alt="Hero 1" class="hero-image-single">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="level-controls">
+                        <button class="comic-btn" onclick="showSlide('hero-mystery-slide')">BACK</button>
+                        <button class="comic-btn next-btn" onclick="showSlide('hero2-reveal-slide')">NEXT</button>
+                    </div>
+                </div>
+
+                <!-- Hero 2 Reveal Slide -->
+                <div id="hero2-reveal-slide" class="slide hero-slide">
+                    <div class="hero-reveal-section">
+                        <h3 class="comic-text-light">HERO 2</h3>
+                        <div class="single-hero-container">
+                            <div class="hero-card-single">
+                                <img src="col.jpg" alt="Hero 2" class="hero-image-single colossus-image">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="level-controls">
+                        <button class="comic-btn" onclick="showSlide('hero-reveal-slide')">BACK</button>
+                        <button class="comic-btn next-btn" onclick="showSlide('hero-choice-slide')">NEXT</button>
+                    </div>
+                </div>
+
+                <!-- Hero Choice Slide -->
+                <div id="hero-choice-slide" class="slide hero-slide">
+                    <div class="hero-choice-section">
+                        <div class="what-if-image-container">
+                            <img src="co.jpg" alt="What If Comic" class="what-if-image">
+                            <div class="what-if-text-overlay">
+                                <h2 class="what-if-title">WHAT IF?</h2>
+                            </div>
+                            <div class="comic-bubble what-if-thought-bubble">
+                                <div class="bubble-content comic-text-small">You have a super power!</div>
+                                <div class="bubble-tail thought-tail"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="level-controls">
+                        <button class="comic-btn" onclick="showSlide('hero2-reveal-slide')">BACK</button>
+                        <button class="comic-btn next-btn" onclick="nextLevel(3)">NEXT LEVEL</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 3: Word Search -->
+        <div id="level3" class="screen">
+            <div class="level-header">
+                <h2>LEVEL 3: WORD SEARCH</h2>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 75%"></div>
+                </div>
+            </div>
+            <div class="word-search-container">
+                <div class="grid-container">
+                    <h3>Find the hidden words in the grid!</h3>
+                    <div class="letter-grid" id="letter-grid"></div>
+                    <div class="found-words" id="found-words-display"></div>
+                </div>
+            </div>
+            <div class="level-controls">
+                <button class="comic-btn" onclick="previousLevel(2)">BACK</button>
+                <button class="comic-btn next-btn" onclick="nextLevel(4)">NEXT LEVEL</button>
+            </div>
+        </div>
+
+        <!-- Level 4: Drawing -->
+        <div id="level4" class="screen">
+            <div class="level-header">
+                <h2>LEVEL 4: COMIC CREATOR</h2>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 100%"></div>
+                </div>
+            </div>
+            <div class="final-level-area">
+                <div class="completion-section">
+                    <h3>DRAW THE COMIC PAGE</h3>
+                    <img src="image.jpg" alt="Comic Page to Draw" class="final-image">
+                </div>
+            </div>
+            <div class="level-controls">
+                <button class="comic-btn" onclick="previousLevel(3)">BACK</button>
+                <button class="comic-btn finish-btn" onclick="finishGame()">FINISH GAME</button>
+            </div>
+        </div>
+
+        <!-- Game Complete -->
+        <div id="game-complete" class="screen">
+            <div class="victory-panel">
+                <h1>🎉 CONGRATULATIONS! 🎉</h1>
+                <p>You've completed all levels of Frame It!</p>
+
+                <button class="comic-btn" onclick="restartGame()">PLAY AGAIN</button>
+                <button class="comic-btn" onclick="backToMenu()">MAIN MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
